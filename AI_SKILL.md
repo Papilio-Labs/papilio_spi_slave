@@ -115,10 +115,12 @@ cd tests
 ## Pin Assignments
 
 No fixed pin assignments - users configure in top-level constraints:
-- `spi_sck`: SPI clock input (from master)
+- `spi_sclk`: SPI clock input (from master) - module port name
 - `spi_cs_n`: Chip select (active low)
 - `spi_mosi`: Master Out, Slave In
 - `spi_miso`: Master In, Slave Out
+
+**Note**: Module ports use `spi_sclk` for the clock signal. Your top-level signal names can be different (e.g., `spi_sck`), but module instantiation must use `.spi_sclk()` for the port connection.
 
 ## Common Operations
 

@@ -165,7 +165,7 @@ cd tests
 
 **Microcontroller:**
 - ESP32 or compatible SPI master
-- GPIO pins for CS, SCK, MOSI, MISO
+- GPIO pins for CS, SCK, MOSI, MISO. On the Papilio RetroCade use GPIO 1 (CLK), 2 (MOSI), 3 (CS), 4 (MISO); see `gateware/constraints/papilio_retrocade.cst`. Never use GPIO 10-13.
 
 ## License
 

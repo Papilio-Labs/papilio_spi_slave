@@ -25,35 +25,89 @@
     }
   ],
   "license": "MIT",
-  "frameworks": ["arduino", "hdl"],
-  "platforms": ["espressif32", "*"],
+  "frameworks": [
+    "arduino",
+    "hdl"
+  ],
+  "platforms": [
+    "espressif32",
+    "*"
+  ],
   "export": {
     "include": [
+      "gateware/*.v",
+      "gateware/*.sv",
+      "gateware/*.vhd",
+      "gateware/*.vh",
+      "gateware/constraints/*.cst",
       "src/*.h",
       "src/*.cpp",
-      "gateware/*.v",
       "examples/**",
-      "docs/**",
-      "README.md"
+      "tests/**",
+      "README.md",
+      "AI_SKILL.md",
+      "docs/**"
     ]
   },
   "papilio": {
     "schema_version": "1.0",
     "gateware": {
-      "modules": [],
+      "modules": [
+        {
+          "name": "spi_slave",
+          "file": "gateware/spi_slave.v",
+          "description": "SPI slave with 8/16/32-bit words and ready/valid interface",
+          "parameters": {
+            "TRANSFER_WIDTH": 8
+          },
+          "ports": {
+            "clk": "System clock",
+            "rst": "Active-high reset",
+            "spi_sclk": "SPI clock",
+            "spi_mosi": "MOSI",
+            "spi_miso": "MISO",
+            "spi_cs_n": "Chip select (active low)",
+            "rx_data/rx_valid/rx_ready": "Received word",
+            "tx_data/tx_valid/tx_ready": "Word to send"
+          }
+        },
+        {
+          "name": "simple_spi_wb_bridge",
+          "file": "gateware/spi_wb_bridge.v",
+          "description": "8-bit SPI-to-Wishbone bridge, [CMD][ADDR_HI][ADDR_LO][DATA]. The only copy of this module (papilio_wishbone_bus uses pwb_spi_wb_bridge)",
+          "parameters": {},
+          "ports": {
+            "spi_*": "SPI pins",
+            "wb_*": "Wishbone master, 16-bit address, 8-bit data"
+          }
+        }
+      ],
       "additional_files": [
         "gateware/fifo_sync.v",
-        "gateware/spi_slave.v",
         "gateware/spi_slave_fifo.v",
         "gateware/spi_bram_controller.v"
       ]
     },
     "esp32": {
+      "class": "PapilioSPI",
       "class_name": "PapilioSPI",
-      "headers": ["PapilioSPI.h"],
+      "header": "PapilioSPI.h",
+      "headers": [
+        "PapilioSPI.h"
+      ],
       "constructor_args": [],
       "init_code": "${VAR}.begin();",
       "dependencies": []
+    },
+    "constraints": {
+      "papilio_retrocade": "gateware/constraints/papilio_retrocade.cst"
+    },
+    "wishbone": {
+      "type": "bridge",
+      "data_width": 8,
+      "addr_width": 16,
+      "supports_burst": false,
+      "address_range": "0x0000-0xFFFF (simple_spi_wb_bridge)"
     }
   }
 }

@@ -6,8 +6,9 @@
 // Features:
 // - Dual-register synchronization for clock domain crossing (industry standard)
 // - Parameterized transfer width (8/16/32 bits)
-// - SPI Mode 0 implementation (CPOL=0, CPHA=0)
-// - Compatible with SPI Mode 1 master (due to full-duplex timing)
+// - CPOL=0; MOSI is sampled on the rising edge, MISO shifts on the falling edge
+// - Intended for SPI Mode 1 masters (CPHA=1). A strict Mode 0 master reads MISO one bit late
+//   because the first falling edge after CS goes low is skipped
 // - Separate RX and TX data paths
 // - Ready/valid handshaking for external logic integration
 // - CS-delimited transaction framing

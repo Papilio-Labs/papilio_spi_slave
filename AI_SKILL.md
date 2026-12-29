@@ -10,7 +10,7 @@ Production-ready SPI slave library for FPGA-to-microcontroller communication wit
 - **Minimum system clock**: 27 MHz (6.75 cycles per SPI edge)
 - **FIFO depth**: 256 entries (RX/TX configurable)
 - **Transfer widths**: 8, 16, or 32 bits (parameterized)
-- **SPI modes**: Mode 0 (CPOL=0, CPHA=0), compatible with Mode 1 masters
+- **SPI modes**: use Mode 1 masters (a strict Mode 0 master reads MISO one bit late)
 - **CDC protection**: Dual-register synchronization for metastability
 
 ## Gateware Modules

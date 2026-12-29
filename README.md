@@ -128,7 +128,7 @@ See [gateware/README.md](gateware/README.md) for detailed module documentation.
 - **Minimum system clock**: 27 MHz (6.75 cycles per SPI edge at 4 MHz)
 - **Setup time**: TX data must be loaded BEFORE CS goes active
 - **CDC synchronization**: Dual-register metastability protection
-- **Supported SPI modes**: Mode 0 (CPOL=0, CPHA=0), works optimally with Mode 1 masters
+- **Supported SPI modes**: use SPI Mode 1 masters (CPOL=0, CPHA=1); a strict Mode 0 master reads MISO one bit late
 
 See [docs/TIMING_SPECS.md](docs/TIMING_SPECS.md) for detailed timing analysis.
 

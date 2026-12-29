@@ -55,6 +55,7 @@ run_testbench() {
         "$GATEWARE_DIR/spi_slave.v" \
         "$GATEWARE_DIR/spi_wb_bridge.v" \
         "$GATEWARE_DIR/fifo_sync.v" \
+        "$GATEWARE_DIR/spi_wb_bridge.v" \
         2>&1 | tee "$LOG_DIR/${TB_NAME}_compile.log"; then
         echo "  [FAIL] Compilation failed"
         FAILED=$((FAILED + 1))
@@ -63,7 +64,7 @@ run_testbench() {
     
     # Run simulation
     echo "  Running simulation..."
-    if vvp sim.vvp 2>&1 | tee "$LOG_DIR/${TB_NAME}_sim.log" | grep -q "PASS"; then
+    if vvp sim.vvp 2>&1 | tee "$LOG_DIR/${TB_NAME}_sim.log" | grep -q "PASSED\|PASS:"; then
         echo "  [PASS] Test passed"
         PASSED=$((PASSED + 1))
     else

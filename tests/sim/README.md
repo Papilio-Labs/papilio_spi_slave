@@ -16,4 +16,4 @@ python run_all_sims.py
 Needs Icarus Verilog (`iverilog`, `vvp`). The runner looks in `OSS_CAD_SUITE`, then `PATH`, then `C:/oss-cad-suite`.
 A testbench passes when it prints `PASS` and no `ERROR`, `FAIL` or `TIMEOUT` line. The runner exits non-zero on any failure.
 
-The SPI master in the testbenches runs at 1 MHz against a 27 MHz system clock and reads MISO after the falling edge (the slave shifts about three system clocks after the edge).
+The SPI master in the testbenches runs at 1 MHz against a 27 MHz system clock and samples MISO just before the rising edge (SPI mode 0).

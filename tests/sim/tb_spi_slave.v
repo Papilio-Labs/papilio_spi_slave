@@ -34,12 +34,11 @@ module tb_spi_slave;
             for (i = nbits - 1; i >= 0; i = i - 1) begin
                 spi_mosi = tx[i];
                 #250;
+                rx[i] = which ? miso32 : miso8;
                 spi_sclk = 1;
                 #500;
                 spi_sclk = 0;
-                #200;   // the slave shifts about 3 system clocks after the falling edge
-                rx[i] = which ? miso32 : miso8;   // sampled after the falling edge (SPI mode 1 style read)
-                #50;
+                #250;
             end
         end
     endtask
@@ -49,7 +48,7 @@ module tb_spi_slave;
         tx8 = 8'h3C; tx32 = 32'hCAFEF00D;
         #200; rst = 0; #500;
         // Load TX words during CS high
-        @(posedge clk); tx8_valid = 1; tx32_valid = 1; @(posedge clk); tx8_valid = 0; tx32_valid = 0;
+        @(negedge clk); tx8_valid = 1; tx32_valid = 1; @(negedge clk); tx8_valid = 0; tx32_valid = 0;
         #500;
 
         spi_cs_n = 0; #1000;
@@ -58,7 +57,7 @@ module tb_spi_slave;
         if (got_rx8 !== 8'hA5)      begin $display("ERROR: 8-bit rx got 0x%02X", got_rx8); errors = errors + 1; end
         if (miso_word[7:0] !== 8'h3C) begin $display("ERROR: 8-bit miso got 0x%02X", miso_word[7:0]); errors = errors + 1; end
 
-        @(posedge clk); tx32_valid = 1; @(posedge clk); tx32_valid = 0; #500;
+        @(negedge clk); tx32_valid = 1; @(negedge clk); tx32_valid = 0; #500;
         spi_cs_n = 0; #1000;
         spi_word(32, 32'h12345678, 1, miso_word);
         #1000; spi_cs_n = 1; #2000;

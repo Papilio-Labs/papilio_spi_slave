@@ -114,7 +114,16 @@ cd tests
 
 ## Pin Assignments
 
-No fixed pin assignments - users configure in top-level constraints:
+`gateware/constraints/papilio_retrocade.cst` maps the SPI link on the Papilio RetroCade to ESP32 GPIO 1-4 (never GPIO 10-13: GPIO12 couples into the reset line on GPIO13):
+
+| Signal | ESP32 GPIO | FPGA pin |
+|--------|-----------|----------|
+| `spi_sclk` | 1 | A9 |
+| `spi_mosi` | 2 | L12 |
+| `spi_cs_n` | 3 | J11 |
+| `spi_miso` | 4 | F10 |
+
+Port names:
 - `spi_sclk`: SPI clock input (from master) - module port name
 - `spi_cs_n`: Chip select (active low)
 - `spi_mosi`: Master Out, Slave In

@@ -119,10 +119,12 @@ Perfect loopback behavior observed: each transaction echoes the data from the pr
 - **Inter-transaction delay**: 1ms at 100kHz, 10µs at higher speeds
 
 ### Pin Mappings (Verified)
-- **SPI CLK**: ESP32 GPIO12 → FPGA pin A11
-- **SPI MOSI**: ESP32 GPIO11 → FPGA pin B11  
-- **SPI MISO**: ESP32 GPIO9 → FPGA pin C11
-- **SPI CS**: ESP32 GPIO10 → FPGA pin A12
+- **SPI CLK**: ESP32 GPIO1 → FPGA pin A9
+- **SPI MOSI**: ESP32 GPIO2 → FPGA pin L12
+- **SPI MISO**: ESP32 GPIO4 → FPGA pin F10
+- **SPI CS**: ESP32 GPIO3 → FPGA pin J11
+
+GPIO 1-4 are the standard Papilio RetroCade SPI pins. Do not use GPIO 10-13: GPIO12 couples into the reset line on GPIO13.
 - **System Clock**: FPGA pin H11 (27MHz)
 
 ## Key Findings

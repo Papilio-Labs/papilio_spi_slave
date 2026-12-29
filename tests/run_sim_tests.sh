@@ -55,7 +55,6 @@ run_testbench() {
         "$GATEWARE_DIR/spi_slave.v" \
         "$GATEWARE_DIR/spi_wb_bridge.v" \
         "$GATEWARE_DIR/fifo_sync.v" \
-        "$GATEWARE_DIR/spi_wb_bridge.v" \
         2>&1 | tee "$LOG_DIR/${TB_NAME}_compile.log"; then
         echo "  [FAIL] Compilation failed"
         FAILED=$((FAILED + 1))

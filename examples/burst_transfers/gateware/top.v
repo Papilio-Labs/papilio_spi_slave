@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Burst Transfer FPGA Top - Simple loopback with FIFO buffering
 // Demonstrates high-throughput data transfers at 8/16/32-bit widths
 //

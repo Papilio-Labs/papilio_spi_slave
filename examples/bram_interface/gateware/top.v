@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // BRAM Interface Example - FPGA Top Module
 // Demonstrates SPI slave with Block RAM (BRAM) memory access
 //

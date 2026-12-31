@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // =============================================================================
 // Synchronous FIFO with Block RAM Inference
 // Part of papilio_hdl_blocks library

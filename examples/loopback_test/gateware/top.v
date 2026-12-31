@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Loopback Test - FPGA Top Module
 // Simple loopback: RX data is immediately echoed to TX
 // Part of Papilio SPI Slave Library

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // =============================================================================
 // SPI Slave with Integrated FIFOs
 // Part of papilio_hdl_blocks library

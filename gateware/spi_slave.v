@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Generic SPI Slave Module with Variable Width Support
 // 
 // A protocol-agnostic SPI slave providing solid communication for any application.

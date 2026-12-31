@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // SPI BRAM Controller with Auto-Increment Protocol
 //
 // Provides memory interface for SPI slave with auto-incrementing address.

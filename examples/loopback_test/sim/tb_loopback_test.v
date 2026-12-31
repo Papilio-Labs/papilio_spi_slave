@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Testbench for SPI Slave Loopback
 // Validates basic SPI communication with echo functionality
 `timescale 1ns/1ps
